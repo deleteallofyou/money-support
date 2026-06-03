@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小容薪记 | 技术支持</title>
+    <meta
+      name="description"
+      content="小容薪记技术支持页面，提供问题反馈、联系方式与常见问题说明。"
+    />
+    <style>
+      :root {
+        --paper: #f5f0e7;
+        --paper-deep: #ece2d0;
+        --ink: #1d2a2d;
+        --muted: #5c6866;
+        --accent: #1f6f63;
+        --accent-soft: rgba(31, 111, 99, 0.12);
+        --line: rgba(29, 42, 45, 0.12);
+        --card: rgba(255, 252, 245, 0.82);
+        --shadow: 0 24px 60px rgba(26, 41, 38, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Serif SC", "Source Han Serif SC", "PingFang SC",
+          "Microsoft YaHei", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(31, 111, 99, 0.16), transparent 34%),
+          linear-gradient(180deg, #fbf6ec 0%, #f2eadc 100%);
+        min-height: 100vh;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .page {
+        width: min(1080px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 56px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(29, 42, 45, 0.08);
+        border-radius: 28px;
+        padding: 28px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(245, 240, 231, 0.92)),
+          repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 28px,
+            rgba(29, 42, 45, 0.03) 28px,
+            rgba(29, 42, 45, 0.03) 29px
+          );
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(31, 111, 99, 0.22), transparent 68%);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 18px 0 10px;
+        font-size: clamp(34px, 7vw, 60px);
+        line-height: 1.03;
+        letter-spacing: -0.04em;
+      }
+
+      .hero p {
+        max-width: 760px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        font-size: 15px;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button.primary {
+        background: var(--accent);
+        color: #fefdf8;
+        box-shadow: 0 12px 24px rgba(31, 111, 99, 0.18);
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.68);
+        color: var(--ink);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(29, 42, 45, 0.08);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 22px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .contact-list,
+      .faq-list,
+      .check-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .contact-list li,
+      .faq-list li,
+      .check-list li {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .contact-list li:first-child,
+      .faq-list li:first-child,
+      .check-list li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .kicker {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .faq-list p,
+      .contact-list p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(29, 42, 45, 0.08);
+        font-size: 14px;
+      }
+
+      .footer {
+        margin-top: 18px;
+        padding: 18px 20px;
+        border-radius: 20px;
+        border: 1px solid rgba(29, 42, 45, 0.08);
+        background: rgba(255, 255, 255, 0.58);
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .warning {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-left: 4px solid #d28d2a;
+        background: rgba(210, 141, 42, 0.12);
+        border-radius: 16px;
+        color: #6f4a10;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding: 24px 20px;
+        }
+
+        .card {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <span class="eyebrow">Support · 技术支持</span>
+        <h1>小容薪记<br />Salary Log</h1>
+        <p>
+          如果你在使用小容薪记时遇到问题，或希望反馈建议、报告错误、咨询功能使用方式，
+          可以通过下面的方式联系我们。<br />
+          If you need help with Salary Log, want to report a bug, or have a product
+          question, please contact us using the details below.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="mailto:YOUR_EMAIL@example.com"
+            >发送邮件 / Contact Support</a
+          >
+          <a class="button secondary" href="privacy.html">查看隐私政策 / Privacy Policy</a>
+        </div>
+        <div class="warning">
+          发布前请把本页中的 <strong>YOUR_EMAIL@example.com</strong> 改成你自己的支持邮箱。
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>联系我们 / Contact</h2>
+          <ul class="contact-list">
+            <li>
+              <span class="kicker">Support Email</span>
+              <strong>YOUR_EMAIL@example.com</strong>
+              <p>
+                建议用户反馈时附上设备型号、iOS 版本、问题截图和复现步骤，方便更快排查。<br />
+                Please include your device model, iOS version, screenshots, and steps to
+                reproduce the issue when possible.
+              </p>
+            </li>
+            <li>
+              <span class="kicker">Typical Response Time</span>
+              <strong>3-5 business days</strong>
+              <p>如遇节假日，回复时间可能略有延长。 Response times may be longer on holidays.</p>
+            </li>
+            <li>
+              <span class="kicker">App</span>
+              <strong>小容薪记 / Salary Log</strong>
+              <p>工资记录与个人收支整理工具。 A simple salary and income tracking app.</p>
+            </li>
+          </ul>
+        </article>
+
+        <aside class="card">
+          <h2>提交问题时建议提供 / Helpful Details</h2>
+          <ul class="check-list">
+            <li>设备型号，例如 iPhone 15</li>
+            <li>iOS 系统版本，例如 iOS 18.2</li>
+            <li>问题发生前你点了哪些按钮</li>
+            <li>截图或录屏</li>
+            <li>如果有崩溃，请说明大概发生时间</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">Bug Report</span>
+            <span class="pill">Feature Request</span>
+            <span class="pill">Account Question</span>
+            <span class="pill">General Support</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>常见问题 / FAQ</h2>
+          <ul class="faq-list">
+            <li>
+              <h3>1. 数据丢失了怎么办？</h3>
+              <p>
+                请先不要继续大量操作，尽快联系我们并说明最后一次正常使用的大概时间，以及你当时执行了什么操作。<br />
+                If you believe data is missing, contact support as soon as possible and tell
+                us when the data was last visible and what actions were taken before the issue.
+              </p>
+            </li>
+            <li>
+              <h3>2. 我想提功能建议，可以吗？</h3>
+              <p>
+                可以，欢迎通过邮件发送你的使用场景和期望改进点。 We welcome feature
+                suggestions and workflow feedback by email.
+              </p>
+            </li>
+            <li>
+              <h3>3. 这个页面是做什么的？</h3>
+              <p>
+                这是 App Store 展示给用户的技术支持页面，用于帮助用户找到官方联系渠道。 This
+                page is the public support page shown to users through the App Store.
+              </p>
+            </li>
+          </ul>
+        </article>
+
+        <aside class="card">
+          <h2>页面信息 / Page Info</h2>
+          <p class="muted">
+            这个页面适合直接部署到 GitHub Pages，部署完成后，把生成的网址填到
+            App Store Connect 的 <strong>Support URL</strong> 字段即可。
+          </p>
+          <div class="pill-row">
+            <span class="pill">HTTPS Ready</span>
+            <span class="pill">GitHub Pages Friendly</span>
+            <span class="pill">Mobile Responsive</span>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        Last updated: 2026-06-03<br />
+        如果你的应用名称、邮箱、隐私说明与本页不同，请在发布前按实际情况修改。
+      </footer>
+    </main>
+  </body>
+</html>
