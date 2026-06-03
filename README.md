@@ -9,7 +9,7 @@
 
 ## 发布前先改这两处
 
-1. 把 `index.html` 和 `privacy.html` 里的 `YOUR_EMAIL@example.com` 改成你自己的支持邮箱。
+1. 当前支持邮箱已设置为 `2241444074@qq.com`；如果以后更换邮箱，再同步修改 `index.html` 和 `privacy.html`。
 2. 检查 `privacy.html` 里的隐私说明是否和你的应用真实行为一致，不一致就按实际情况改。
 
 ## 最简单发布方法

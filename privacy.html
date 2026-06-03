@@ -6,190 +6,545 @@
     <title>小容薪记 | 隐私政策</title>
     <meta
       name="description"
-      content="小容薪记隐私政策页面模板，用于 GitHub Pages 或其他静态站点部署。"
+      content="小容薪记隐私政策页面，用于说明应用数据使用、存储、共享与联系方式。"
     />
+    <meta name="theme-color" content="#0a3f4a" />
     <style>
+      @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@650;760&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;800&display=swap");
+
       :root {
-        --bg: #f6f3ec;
-        --panel: rgba(255, 255, 255, 0.82);
-        --ink: #1f2929;
-        --muted: #5d6767;
-        --accent: #245e56;
-        --line: rgba(31, 41, 41, 0.1);
-        --shadow: 0 26px 50px rgba(30, 39, 39, 0.12);
+        --ink: #17292e;
+        --muted: #5b6b70;
+        --paper: #f8fbf7;
+        --surface: #ffffff;
+        --mist: #eaf6f8;
+        --teal: #0a3f4a;
+        --sky: #16a6d9;
+        --gold: #ffcf4a;
+        --coral: #ef6f5a;
+        --line: rgba(23, 41, 46, 0.12);
+        --shadow: 0 18px 44px rgba(14, 51, 59, 0.12);
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        font-family: "Noto Serif SC", "Source Han Serif SC", "PingFang SC",
-          "Microsoft YaHei", serif;
         color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
         background:
-          linear-gradient(180deg, rgba(36, 94, 86, 0.12), transparent 18%),
-          linear-gradient(180deg, #fbf8f1 0%, #f1ebde 100%);
+          linear-gradient(90deg, rgba(10, 63, 74, 0.035) 1px, transparent 1px),
+          linear-gradient(rgba(10, 63, 74, 0.035) 1px, transparent 1px),
+          var(--paper);
+        background-size: 28px 28px;
       }
 
       a {
-        color: var(--accent);
+        color: inherit;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        border-bottom: 1px solid var(--line);
+        background: rgba(248, 251, 247, 0.88);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav-inner,
+      .wrap,
+      .footer-inner {
+        width: min(1080px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        gap: 18px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 8px 22px rgba(10, 63, 74, 0.2);
+      }
+
+      .brand strong,
+      .brand span {
+        display: block;
+      }
+
+      .brand strong {
+        font-size: 16px;
+        line-height: 1.2;
+      }
+
+      .brand span {
+        margin-top: 2px;
+        color: var(--muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .nav-links a,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          background 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover,
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .nav-links a:hover {
+        border-color: var(--line);
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .button-dark {
+        border-color: var(--teal);
+        background: var(--teal);
+        color: #fff;
+      }
+
+      .hero {
+        color: #fff;
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(6, 37, 44, 0.96) 0%,
+            rgba(6, 37, 44, 0.74) 46%,
+            rgba(6, 37, 44, 0.2) 100%
+          ),
+          url("assets/app-icon.png");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-inner {
+        width: min(1080px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 86px 0 74px;
+      }
+
+      .eyebrow,
+      .policy-kicker {
+        display: block;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow {
+        color: var(--gold);
+      }
+
+      .hero h1 {
+        width: min(720px, 100%);
+        margin: 16px 0 16px;
+        font-family: "Fraunces", "Noto Sans SC", serif;
+        font-size: clamp(48px, 7vw, 92px);
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        width: min(660px, 100%);
+        margin: 0;
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 17px;
+        line-height: 1.9;
       }
 
       .wrap {
-        width: min(920px, calc(100% - 32px));
-        margin: 0 auto;
-        padding: 28px 0 56px;
+        display: grid;
+        grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+        gap: 34px;
+        padding: 46px 0 64px;
       }
 
-      .panel {
-        background: var(--panel);
+      .aside {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+        padding: 18px;
         border: 1px solid var(--line);
-        border-radius: 28px;
+        border-radius: 8px;
+        background: #fff;
         box-shadow: var(--shadow);
-        overflow: hidden;
       }
 
-      .header {
-        padding: 28px 24px 20px;
-        border-bottom: 1px solid var(--line);
-        background:
-          radial-gradient(circle at top right, rgba(36, 94, 86, 0.14), transparent 32%),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.58));
+      .aside img {
+        display: block;
+        width: 64px;
+        height: 64px;
+        margin-bottom: 16px;
+        border-radius: 8px;
       }
 
-      .header h1 {
-        margin: 0 0 10px;
-        font-size: clamp(30px, 6vw, 48px);
-        line-height: 1.08;
+      .aside strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 20px;
       }
 
-      .header p {
-        margin: 0;
+      .aside p {
+        margin: 0 0 16px;
         color: var(--muted);
         line-height: 1.75;
       }
 
-      .content {
-        padding: 24px;
+      .aside a:not(.button) {
+        color: var(--teal);
+        overflow-wrap: anywhere;
+      }
+
+      .policy {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: var(--shadow);
       }
 
       .notice {
-        margin-bottom: 22px;
-        padding: 14px 16px;
-        border-radius: 18px;
-        background: rgba(194, 128, 35, 0.12);
-        border-left: 4px solid #c28023;
-        color: #724b12;
+        margin: 0;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(90deg, rgba(255, 207, 74, 0.22), rgba(22, 166, 217, 0.12));
+        color: #5f4a10;
+        line-height: 1.8;
       }
 
-      h2 {
-        margin: 22px 0 10px;
-        font-size: 22px;
+      .policy-content {
+        padding: 8px 28px 30px;
       }
 
-      p,
-      li {
+      .policy-section {
+        padding: 26px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .policy-section:last-child {
+        border-bottom: 0;
+      }
+
+      .policy-kicker {
+        color: var(--sky);
+      }
+
+      .policy-section h2 {
+        margin: 8px 0 12px;
+        font-size: 24px;
+        line-height: 1.35;
+      }
+
+      .policy-section p,
+      .policy-section li {
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .policy-section p {
+        margin: 0;
+      }
+
+      .policy-section ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .policy-section a {
+        color: var(--teal);
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .footer-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: center;
+        padding: 34px 0;
+      }
+
+      .footer strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .footer p {
+        margin: 0;
         color: var(--muted);
         line-height: 1.85;
       }
 
-      ul {
-        margin: 8px 0 0;
-        padding-left: 22px;
+      @media (max-width: 860px) {
+        .nav-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 12px 0;
+        }
+
+        .nav-links {
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 4px;
+        }
+
+        .wrap,
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .aside {
+          position: static;
+        }
       }
 
-      .back {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0 16px;
-        border-radius: 999px;
-        text-decoration: none;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.75);
-        color: var(--ink);
+      @media (max-width: 620px) {
+        .nav-inner,
+        .hero-inner,
+        .wrap,
+        .footer-inner {
+          width: min(100% - 22px, 1080px);
+        }
+
+        .nav-inner {
+          align-items: center;
+          flex-direction: row;
+          gap: 10px;
+        }
+
+        .nav-links {
+          flex: 1;
+          justify-content: flex-end;
+        }
+
+        .nav-links a {
+          padding: 0 9px;
+          font-size: 14px;
+        }
+
+        .brand > span {
+          display: none;
+        }
+
+        .hero-inner {
+          padding: 64px 0 58px;
+        }
+
+        .hero h1 {
+          font-size: 50px;
+        }
+
+        .policy-content {
+          padding: 0 18px 20px;
+        }
+
+        .footer .button {
+          width: 100%;
+        }
       }
 
-      .footer {
-        margin-top: 28px;
-        color: var(--muted);
-        font-size: 14px;
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <main class="wrap">
-      <div class="panel">
-        <header class="header">
-          <a class="back" href="index.html">返回支持页 / Back to Support</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="返回小容薪记技术支持首页">
+          <img src="assets/app-icon.png" alt="小容薪记 App 图标" />
+          <span>
+            <strong>小容薪记</strong>
+            <span>Privacy Policy</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="index.html">支持首页</a>
+          <a href="#policy">政策内容</a>
+          <a href="mailto:2241444074@qq.com?subject=Salary%20Log%20Privacy">联系邮箱</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <span class="eyebrow">Privacy Policy · Last updated 2026-06-03</span>
           <h1>隐私政策<br />Privacy Policy</h1>
           <p>
-            本页面是一个可直接部署的隐私政策模板，请在发布前按你的真实业务情况检查并修改。<br />
-            This is a deployable privacy policy template. Review and customize it before
-            publication to match your actual app behavior.
+            本页说明小容薪记可能涉及的数据、使用方式、共享原则、安全说明和联系渠道。
+            请在正式发布前确认它与你的应用真实行为一致。
           </p>
-        </header>
+        </div>
+      </section>
 
-        <section class="content">
-          <div class="notice">
-            发布前请至少检查这两处：<strong>支持邮箱</strong> 和
-            <strong>数据收集描述</strong> 是否与你的应用完全一致。
+      <div class="wrap" id="policy">
+        <aside class="aside" aria-label="政策概要">
+          <img src="assets/app-icon.png" alt="" />
+          <strong>小容薪记 / Salary Log</strong>
+          <p>工资记录与个人收支整理工具。</p>
+          <p>
+            支持邮箱：
+            <a href="mailto:2241444074@qq.com?subject=Salary%20Log%20Privacy">
+              2241444074@qq.com
+            </a>
+          </p>
+          <a class="button button-dark" href="index.html">返回支持页</a>
+        </aside>
+
+        <article class="policy">
+          <p class="notice">
+            发布前请核对：支持邮箱、数据收集描述、第三方服务说明是否与 App 的真实功能一致。
+          </p>
+
+          <div class="policy-content">
+            <section class="policy-section">
+              <span class="policy-kicker">01 · Data We Collect</span>
+              <h2>我们收集哪些信息</h2>
+              <p>
+                小容薪记可能会在你的设备上保存你主动录入的应用内容，例如记录信息、
+                偏好设置或其他你在使用过程中填写的数据。Salary Log may store information
+                you actively enter into the app on your device, such as records,
+                preferences, and other content you choose to provide.
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <span class="policy-kicker">02 · How We Use It</span>
+              <h2>这些信息如何被使用</h2>
+              <p>
+                这些信息用于提供应用功能、保存你的使用状态，并帮助你继续管理和查看自己的记录。
+                This information is used to provide app features, preserve your usage state,
+                and help you manage and review your records.
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <span class="policy-kicker">03 · Sharing</span>
+              <h2>信息共享</h2>
+              <p>
+                除非法律要求，或你明确授权，否则我们不会主动将你的个人内容出售给第三方。
+                We do not sell your personal content to third parties unless required by law
+                or explicitly authorized by you.
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <span class="policy-kicker">04 · Storage And Security</span>
+              <h2>数据存储与安全</h2>
+              <p>
+                我们会尽力采取合理措施保护应用中的数据安全，但任何电子存储方式都无法保证绝对安全。
+                We strive to take reasonable measures to protect data within the app, but no
+                electronic storage method can be guaranteed to be absolutely secure.
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <span class="policy-kicker">05 · Your Choices</span>
+              <h2>你的选择</h2>
+              <ul>
+                <li>你可以停止使用应用。</li>
+                <li>你可以根据应用功能删除本地数据。</li>
+                <li>如果你对隐私有疑问，可以通过支持邮箱联系我们。</li>
+              </ul>
+            </section>
+
+            <section class="policy-section">
+              <span class="policy-kicker">06 · Contact</span>
+              <h2>联系我们</h2>
+              <p>
+                如果你对本隐私政策有疑问，请联系：
+                <a href="mailto:2241444074@qq.com?subject=Salary%20Log%20Privacy">
+                  2241444074@qq.com
+                </a>
+              </p>
+            </section>
+
+            <section class="policy-section">
+              <span class="policy-kicker">07 · Updates</span>
+              <h2>政策更新</h2>
+              <p>
+                当产品功能或合规要求变化时，我们可能会更新本政策，并在本页发布最新版本。
+                We may update this policy when product features or compliance requirements
+                change, and the latest version will be published on this page.
+              </p>
+            </section>
           </div>
-
-          <h2>1. 我们收集哪些信息</h2>
-          <p>
-            小容薪记可能会在你的设备上保存你主动录入的应用内容，例如记录信息、偏好设置或其他你在使用过程中填写的数据。<br />
-            Salary Log may store information you actively enter into the app on your device,
-            such as records, preferences, and other content you choose to provide.
-          </p>
-
-          <h2>2. 这些信息如何被使用</h2>
-          <p>
-            这些信息用于提供应用功能、保存你的使用状态，并帮助你继续管理和查看自己的记录。<br />
-            This information is used to provide app features, preserve your usage state, and
-            help you manage and review your records.
-          </p>
-
-          <h2>3. 信息共享</h2>
-          <p>
-            除非法律要求，或你明确授权，否则我们不会主动将你的个人内容出售给第三方。<br />
-            We do not sell your personal content to third parties unless required by law or
-            explicitly authorized by you.
-          </p>
-
-          <h2>4. 数据存储与安全</h2>
-          <p>
-            我们会尽力采取合理措施保护应用中的数据安全，但任何电子存储方式都无法保证绝对安全。<br />
-            We strive to take reasonable measures to protect data within the app, but no
-            electronic storage method can be guaranteed to be absolutely secure.
-          </p>
-
-          <h2>5. 你的选择</h2>
-          <ul>
-            <li>你可以停止使用应用。</li>
-            <li>你可以根据应用功能删除本地数据。</li>
-            <li>如果你对隐私有疑问，可以通过支持邮箱联系我们。</li>
-          </ul>
-
-          <h2>6. 联系我们</h2>
-          <p>
-            如果你对本隐私政策有疑问，请联系：<a href="mailto:YOUR_EMAIL@example.com"
-              >YOUR_EMAIL@example.com</a
-            >
-          </p>
-
-          <h2>7. 政策更新</h2>
-          <p>
-            当产品功能或合规要求变化时，我们可能会更新本政策，并在本页发布最新版本。<br />
-            We may update this policy when product features or compliance requirements change,
-            and the latest version will be published on this page.
-          </p>
-
-          <p class="footer">Last updated: 2026-06-03</p>
-        </section>
+        </article>
       </div>
     </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <strong>小容薪记 / Salary Log</strong>
+          <p>
+            Last updated: 2026-06-03 · Support:
+            <a href="mailto:2241444074@qq.com">2241444074@qq.com</a>
+          </p>
+        </div>
+        <a class="button button-dark" href="index.html">支持首页</a>
+      </div>
+    </footer>
   </body>
 </html>

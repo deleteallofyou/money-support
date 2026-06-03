@@ -6,19 +6,25 @@
     <title>小容薪记 | 技术支持</title>
     <meta
       name="description"
-      content="小容薪记技术支持页面，提供问题反馈、联系方式与常见问题说明。"
+      content="小容薪记官方技术支持页面，提供联系方式、问题反馈说明与常见问题指引。"
     />
+    <meta name="theme-color" content="#0a3f4a" />
     <style>
+      @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@650;760&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;800&display=swap");
+
       :root {
-        --paper: #f5f0e7;
-        --paper-deep: #ece2d0;
-        --ink: #1d2a2d;
-        --muted: #5c6866;
-        --accent: #1f6f63;
-        --accent-soft: rgba(31, 111, 99, 0.12);
-        --line: rgba(29, 42, 45, 0.12);
-        --card: rgba(255, 252, 245, 0.82);
-        --shadow: 0 24px 60px rgba(26, 41, 38, 0.14);
+        --ink: #17292e;
+        --muted: #5b6b70;
+        --paper: #f8fbf7;
+        --surface: #ffffff;
+        --mist: #eaf6f8;
+        --teal: #0a3f4a;
+        --teal-soft: #d8f2f4;
+        --sky: #16a6d9;
+        --gold: #ffcf4a;
+        --coral: #ef6f5a;
+        --line: rgba(23, 41, 46, 0.12);
+        --shadow: 0 18px 44px rgba(14, 51, 59, 0.12);
       }
 
       * {
@@ -31,348 +37,857 @@
 
       body {
         margin: 0;
-        font-family: "Noto Serif SC", "Source Han Serif SC", "PingFang SC",
-          "Microsoft YaHei", serif;
         color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
         background:
-          radial-gradient(circle at top left, rgba(31, 111, 99, 0.16), transparent 34%),
-          linear-gradient(180deg, #fbf6ec 0%, #f2eadc 100%);
-        min-height: 100vh;
+          linear-gradient(90deg, rgba(10, 63, 74, 0.035) 1px, transparent 1px),
+          linear-gradient(rgba(10, 63, 74, 0.035) 1px, transparent 1px),
+          var(--paper);
+        background-size: 28px 28px;
       }
 
       a {
-        color: var(--accent);
+        color: inherit;
       }
 
-      .page {
-        width: min(1080px, calc(100% - 32px));
+      .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        z-index: 10;
+        padding: 10px 14px;
+        background: var(--teal);
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .skip-link:focus {
+        top: 16px;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        border-bottom: 1px solid var(--line);
+        background: rgba(248, 251, 247, 0.88);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: min(1160px, calc(100% - 32px));
+        min-height: 72px;
         margin: 0 auto;
-        padding: 24px 0 56px;
+        gap: 18px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 8px 22px rgba(10, 63, 74, 0.2);
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 16px;
+        line-height: 1.2;
+      }
+
+      .brand span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .nav-links a,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          background 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .nav-links a:hover,
+      .button:hover,
+      .issue-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover {
+        border-color: var(--line);
+        background: #fff;
+        color: var(--ink);
       }
 
       .hero {
         position: relative;
+        min-height: clamp(460px, 66vh, 640px);
+        display: grid;
+        align-items: center;
         overflow: hidden;
-        border: 1px solid rgba(29, 42, 45, 0.08);
-        border-radius: 28px;
-        padding: 28px;
-        background:
-          linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(245, 240, 231, 0.92)),
-          repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 28px,
-            rgba(29, 42, 45, 0.03) 28px,
-            rgba(29, 42, 45, 0.03) 29px
-          );
-        box-shadow: var(--shadow);
+        isolation: isolate;
+        color: #fff;
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(6, 37, 44, 0.96) 0%,
+            rgba(6, 37, 44, 0.78) 42%,
+            rgba(6, 37, 44, 0.18) 100%
+          ),
+          url("assets/app-icon.png");
+        background-size: cover;
+        background-position: center;
       }
 
       .hero::after {
         content: "";
         position: absolute;
-        top: -40px;
-        right: -40px;
-        width: 180px;
-        height: 180px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(31, 111, 99, 0.22), transparent 68%);
+        inset: auto 0 0;
+        height: 12px;
+        background: linear-gradient(90deg, var(--sky), var(--gold), var(--coral));
       }
 
-      .eyebrow {
+      .hero-inner {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 42px 0 58px;
+      }
+
+      .eyebrow,
+      .label {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 7px 12px;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-size: 13px;
-        letter-spacing: 0.08em;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
       }
 
-      .hero h1 {
-        margin: 18px 0 10px;
-        font-size: clamp(34px, 7vw, 60px);
-        line-height: 1.03;
-        letter-spacing: -0.04em;
+      .eyebrow {
+        color: var(--gold);
       }
 
-      .hero p {
-        max-width: 760px;
+      .hero h1 {
+        width: min(760px, 100%);
+        margin: 18px 0 18px;
+        font-family: "Fraunces", "Noto Sans SC", serif;
+        font-size: clamp(56px, 8vw, 112px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        width: min(650px, 100%);
         margin: 0;
-        color: var(--muted);
+        color: rgba(255, 255, 255, 0.86);
         font-size: 18px;
-        line-height: 1.8;
+        line-height: 1.9;
       }
 
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 24px;
+        margin-top: 30px;
       }
 
       .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 48px;
+        min-height: 50px;
         padding: 0 18px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        text-decoration: none;
-        font-size: 15px;
-        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
       }
 
-      .button:hover {
-        transform: translateY(-1px);
+      .button-primary {
+        border-color: rgba(255, 255, 255, 0.18);
+        background: #fff;
+        color: var(--teal);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
       }
 
-      .button.primary {
-        background: var(--accent);
-        color: #fefdf8;
-        box-shadow: 0 12px 24px rgba(31, 111, 99, 0.18);
+      .button-secondary {
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
       }
 
-      .button.secondary {
-        background: rgba(255, 255, 255, 0.68);
-        color: var(--ink);
+      .button-dark {
+        border-color: var(--teal);
+        background: var(--teal);
+        color: #fff;
       }
 
-      .grid {
+      .hero-meta {
         display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 18px;
-        margin-top: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: min(820px, 100%);
+        gap: 1px;
+        margin-top: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.16);
       }
 
-      .card {
-        background: var(--card);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(29, 42, 45, 0.08);
-        border-radius: 24px;
-        padding: 22px;
+      .hero-meta div {
+        min-height: 96px;
+        padding: 16px;
+        background: rgba(6, 37, 44, 0.58);
+        backdrop-filter: blur(12px);
+      }
+
+      .hero-meta span,
+      .contact-kicker,
+      .section-kicker {
+        display: block;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero-meta span {
+        color: rgba(255, 255, 255, 0.58);
+      }
+
+      .hero-meta strong {
+        display: block;
+        margin-top: 8px;
+        color: #fff;
+        font-size: 18px;
+        line-height: 1.35;
+      }
+
+      .section {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 56px 0;
+      }
+
+      .contact-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+        gap: 28px;
+        align-items: end;
+        margin-top: -34px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
         box-shadow: var(--shadow);
       }
 
-      .card h2 {
-        margin: 0 0 12px;
-        font-size: 22px;
+      .contact-kicker {
+        color: var(--coral);
       }
 
-      .card h3 {
-        margin: 0 0 8px;
-        font-size: 17px;
+      .contact-panel h2,
+      .section-title,
+      .policy-title {
+        margin: 12px 0 12px;
+        font-family: "Fraunces", "Noto Sans SC", serif;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 1.04;
+        letter-spacing: 0;
       }
 
-      .muted {
-        color: var(--muted);
-      }
-
-      .contact-list,
-      .faq-list,
-      .check-list {
-        list-style: none;
-        padding: 0;
+      .contact-panel p,
+      .section-lead,
+      .issue-card p,
+      .faq-body p,
+      .timeline p,
+      .footer p {
         margin: 0;
+        color: var(--muted);
+        line-height: 1.85;
       }
 
-      .contact-list li,
-      .faq-list li,
-      .check-list li {
-        padding: 14px 0;
-        border-top: 1px solid var(--line);
+      .email-block {
+        display: grid;
+        gap: 12px;
       }
 
-      .contact-list li:first-child,
-      .faq-list li:first-child,
-      .check-list li:first-child {
-        border-top: 0;
-        padding-top: 0;
-      }
-
-      .kicker {
+      .email-address {
         display: block;
-        margin-bottom: 5px;
+        width: 100%;
+        padding: 18px;
+        border: 1px solid rgba(10, 63, 74, 0.16);
+        border-radius: 8px;
+        background: var(--teal);
+        color: #fff;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: clamp(18px, 3vw, 28px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+      }
+
+      .email-block small {
         color: var(--muted);
-        font-size: 13px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-      }
-
-      .faq-list p,
-      .contact-list p {
-        margin: 6px 0 0;
-        color: var(--muted);
-        line-height: 1.75;
-      }
-
-      .pill-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 14px;
-      }
-
-      .pill {
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.7);
-        border: 1px solid rgba(29, 42, 45, 0.08);
-        font-size: 14px;
-      }
-
-      .footer {
-        margin-top: 18px;
-        padding: 18px 20px;
-        border-radius: 20px;
-        border: 1px solid rgba(29, 42, 45, 0.08);
-        background: rgba(255, 255, 255, 0.58);
-        color: var(--muted);
-        font-size: 14px;
         line-height: 1.7;
       }
 
-      .warning {
-        margin-top: 16px;
-        padding: 14px 16px;
-        border-left: 4px solid #d28d2a;
-        background: rgba(210, 141, 42, 0.12);
-        border-radius: 16px;
-        color: #6f4a10;
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.55fr);
+        gap: 28px;
+        align-items: end;
+        margin-bottom: 24px;
       }
 
-      @media (max-width: 860px) {
-        .grid {
-          grid-template-columns: 1fr;
+      .section-kicker {
+        color: var(--sky);
+      }
+
+      .issue-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .issue-card {
+        min-height: 310px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 10px 28px rgba(14, 51, 59, 0.07);
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .issue-card:hover {
+        border-color: rgba(22, 166, 217, 0.42);
+        box-shadow: 0 20px 44px rgba(14, 51, 59, 0.12);
+      }
+
+      .issue-icon {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 8px;
+        background: var(--mist);
+        color: var(--teal);
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 700;
+      }
+
+      .issue-card:nth-child(2) .issue-icon {
+        background: #fff2cf;
+      }
+
+      .issue-card:nth-child(3) .issue-icon {
+        background: #ffe6e0;
+      }
+
+      .issue-card h3 {
+        margin: 18px 0 10px;
+        font-size: 22px;
+        line-height: 1.35;
+      }
+
+      .issue-card ul {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .issue-card li {
+        position: relative;
+        margin-top: 10px;
+        padding-left: 18px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .issue-card li::before {
+        content: "";
+        position: absolute;
+        top: 11px;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--coral);
+      }
+
+      .process-band {
+        background: var(--teal);
+        color: #fff;
+      }
+
+      .process-band .section {
+        padding: 64px 0;
+      }
+
+      .process-band .section-kicker {
+        color: var(--gold);
+      }
+
+      .process-band .section-lead,
+      .process-band .timeline p {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .process-band .section-head {
+        margin-bottom: 30px;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .timeline article {
+        min-height: 230px;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .timeline strong {
+        display: inline-grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 8px;
+        color: var(--gold);
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      .timeline h3 {
+        margin: 18px 0 10px;
+        font-size: 22px;
+      }
+
+      .faq-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .faq-item {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 70px;
+        padding: 18px;
+        cursor: pointer;
+        list-style: none;
+        font-weight: 800;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary span {
+        flex: 1;
+      }
+
+      .faq-item summary b {
+        color: var(--sky);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+      }
+
+      .faq-item summary em {
+        color: var(--muted);
+        font-style: normal;
+        font-size: 13px;
+      }
+
+      .faq-item[open] summary {
+        border-bottom: 1px solid var(--line);
+        background: var(--mist);
+      }
+
+      .faq-body {
+        padding: 18px;
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .footer .section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: center;
+        padding: 34px 0;
+      }
+
+      .footer strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      @media (max-width: 920px) {
+        .nav-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 12px 0;
+        }
+
+        .nav-links {
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 4px;
         }
 
         .hero {
-          padding: 24px 20px;
+          min-height: 620px;
+          background-position: 56% center;
         }
 
-        .card {
-          padding: 20px;
+        .contact-panel,
+        .section-head,
+        .faq-wrap,
+        .footer .section {
+          grid-template-columns: 1fr;
+        }
+
+        .issue-grid,
+        .timeline,
+        .hero-meta {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .nav-inner,
+        .hero-inner,
+        .section {
+          width: min(100% - 22px, 1160px);
+        }
+
+        .nav-inner {
+          align-items: center;
+          flex-direction: row;
+          gap: 10px;
+        }
+
+        .nav-links {
+          flex: 1;
+          justify-content: flex-end;
+        }
+
+        .nav-links a {
+          padding: 0 9px;
+          font-size: 14px;
+        }
+
+        .brand span {
+          display: none;
+        }
+
+        .hero {
+          min-height: 600px;
+        }
+
+        .hero h1 {
+          font-size: 48px;
+        }
+
+        .hero-copy {
+          font-size: 16px;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+        }
+
+        .contact-panel {
+          padding: 18px;
+        }
+
+        .issue-card,
+        .timeline article {
+          min-height: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
         }
       }
     </style>
   </head>
   <body>
-    <main class="page">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="小容薪记技术支持首页">
+          <img src="assets/app-icon.png" alt="小容薪记 App 图标" />
+          <span>
+            <strong>小容薪记</strong>
+            <span>Salary Log Support</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#contact">联系</a>
+          <a href="#report">反馈问题</a>
+          <a href="#faq">常见问题</a>
+          <a href="privacy.html">隐私政策</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
       <section class="hero">
-        <span class="eyebrow">Support · 技术支持</span>
-        <h1>小容薪记<br />Salary Log</h1>
-        <p>
-          如果你在使用小容薪记时遇到问题，或希望反馈建议、报告错误、咨询功能使用方式，
-          可以通过下面的方式联系我们。<br />
-          If you need help with Salary Log, want to report a bug, or have a product
-          question, please contact us using the details below.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="mailto:YOUR_EMAIL@example.com"
-            >发送邮件 / Contact Support</a
-          >
-          <a class="button secondary" href="privacy.html">查看隐私政策 / Privacy Policy</a>
-        </div>
-        <div class="warning">
-          发布前请把本页中的 <strong>YOUR_EMAIL@example.com</strong> 改成你自己的支持邮箱。
-        </div>
-      </section>
-
-      <section class="grid">
-        <article class="card">
-          <h2>联系我们 / Contact</h2>
-          <ul class="contact-list">
-            <li>
-              <span class="kicker">Support Email</span>
-              <strong>YOUR_EMAIL@example.com</strong>
-              <p>
-                建议用户反馈时附上设备型号、iOS 版本、问题截图和复现步骤，方便更快排查。<br />
-                Please include your device model, iOS version, screenshots, and steps to
-                reproduce the issue when possible.
-              </p>
-            </li>
-            <li>
-              <span class="kicker">Typical Response Time</span>
-              <strong>3-5 business days</strong>
-              <p>如遇节假日，回复时间可能略有延长。 Response times may be longer on holidays.</p>
-            </li>
-            <li>
-              <span class="kicker">App</span>
-              <strong>小容薪记 / Salary Log</strong>
-              <p>工资记录与个人收支整理工具。 A simple salary and income tracking app.</p>
-            </li>
-          </ul>
-        </article>
-
-        <aside class="card">
-          <h2>提交问题时建议提供 / Helpful Details</h2>
-          <ul class="check-list">
-            <li>设备型号，例如 iPhone 15</li>
-            <li>iOS 系统版本，例如 iOS 18.2</li>
-            <li>问题发生前你点了哪些按钮</li>
-            <li>截图或录屏</li>
-            <li>如果有崩溃，请说明大概发生时间</li>
-          </ul>
-          <div class="pill-row">
-            <span class="pill">Bug Report</span>
-            <span class="pill">Feature Request</span>
-            <span class="pill">Account Question</span>
-            <span class="pill">General Support</span>
-          </div>
-        </aside>
-      </section>
-
-      <section class="grid">
-        <article class="card">
-          <h2>常见问题 / FAQ</h2>
-          <ul class="faq-list">
-            <li>
-              <h3>1. 数据丢失了怎么办？</h3>
-              <p>
-                请先不要继续大量操作，尽快联系我们并说明最后一次正常使用的大概时间，以及你当时执行了什么操作。<br />
-                If you believe data is missing, contact support as soon as possible and tell
-                us when the data was last visible and what actions were taken before the issue.
-              </p>
-            </li>
-            <li>
-              <h3>2. 我想提功能建议，可以吗？</h3>
-              <p>
-                可以，欢迎通过邮件发送你的使用场景和期望改进点。 We welcome feature
-                suggestions and workflow feedback by email.
-              </p>
-            </li>
-            <li>
-              <h3>3. 这个页面是做什么的？</h3>
-              <p>
-                这是 App Store 展示给用户的技术支持页面，用于帮助用户找到官方联系渠道。 This
-                page is the public support page shown to users through the App Store.
-              </p>
-            </li>
-          </ul>
-        </article>
-
-        <aside class="card">
-          <h2>页面信息 / Page Info</h2>
-          <p class="muted">
-            这个页面适合直接部署到 GitHub Pages，部署完成后，把生成的网址填到
-            App Store Connect 的 <strong>Support URL</strong> 字段即可。
+        <div class="hero-inner">
+          <span class="eyebrow">Official Support · App Store URL</span>
+          <h1>小容薪记<br />Salary Log</h1>
+          <p class="hero-copy">
+            遇到问题、想提建议，或需要确认功能使用方式，可以直接通过支持邮箱联系小容薪记。
+            邮件里附上设备、系统版本、截图和复现步骤，会更容易把情况讲清楚。
           </p>
-          <div class="pill-row">
-            <span class="pill">HTTPS Ready</span>
-            <span class="pill">GitHub Pages Friendly</span>
-            <span class="pill">Mobile Responsive</span>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="mailto:2241444074@qq.com?subject=Salary%20Log%20Support"
+            >
+              发送邮件
+            </a>
+            <a class="button button-secondary" href="privacy.html">查看隐私政策</a>
           </div>
-        </aside>
+        </div>
       </section>
 
-      <footer class="footer">
-        Last updated: 2026-06-03<br />
-        如果你的应用名称、邮箱、隐私说明与本页不同，请在发布前按实际情况修改。
-      </footer>
+      <section class="section" id="contact">
+        <div class="contact-panel">
+          <div>
+            <span class="contact-kicker">Contact Desk</span>
+            <h2>把问题发到这里，我们从这里接住。</h2>
+            <p>
+              建议在邮件里写清楚发生了什么、什么时候发生、能不能复现。涉及数据异常时，
+              请尽量保留截图或录屏，方便后续判断。
+            </p>
+          </div>
+          <div class="email-block">
+            <a
+              class="email-address"
+              href="mailto:2241444074@qq.com?subject=Salary%20Log%20Support"
+            >
+              2241444074@qq.com
+            </a>
+            <small>
+              如果是紧急数据问题，邮件标题可以写“数据异常反馈”；如果是功能建议，
+              标题可以写“功能建议”。
+            </small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="report">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">What To Include</span>
+            <h2 class="section-title">发邮件时带上这些，定位会快很多。</h2>
+          </div>
+          <p class="section-lead">
+            下面不是硬性要求，只是推荐信息。你提供得越具体，问题越容易被复现、判断和修复。
+          </p>
+        </div>
+
+        <div class="issue-grid">
+          <article class="issue-card">
+            <div class="issue-icon">BUG</div>
+            <h3>页面异常或闪退</h3>
+            <p>适合反馈打开某个页面、点击某个按钮后出现异常、卡住、闪退等情况。</p>
+            <ul>
+              <li>设备型号，例如 iPhone 15</li>
+              <li>iOS 版本，例如 iOS 18.2</li>
+              <li>异常发生前的操作步骤</li>
+              <li>截图、录屏或崩溃发生时间</li>
+            </ul>
+          </article>
+
+          <article class="issue-card">
+            <div class="issue-icon">DATA</div>
+            <h3>记录或金额不对</h3>
+            <p>适合反馈数据看起来缺失、金额不符合预期、保存后展示不一致等情况。</p>
+            <ul>
+              <li>最后一次看到正常数据的时间</li>
+              <li>异常前是否新增、编辑或删除记录</li>
+              <li>当前页面截图</li>
+              <li>尽量先不要连续修改同一批数据</li>
+            </ul>
+          </article>
+
+          <article class="issue-card">
+            <div class="issue-icon">IDEA</div>
+            <h3>功能建议和体验反馈</h3>
+            <p>适合告诉我们哪里不顺手、希望新增什么流程、当前使用场景是什么。</p>
+            <ul>
+              <li>你正在解决什么实际问题</li>
+              <li>现在最容易卡住的地方</li>
+              <li>希望它最终怎样工作</li>
+              <li>如果有参考 App，也可以一起说明</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="process-band">
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Support Flow</span>
+              <h2 class="section-title">收到反馈后，一般会这样处理。</h2>
+            </div>
+            <p class="section-lead">
+              简单问题会直接回复；需要进一步判断的问题，可能会请你补充截图、录屏或更详细的复现步骤。
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article>
+              <strong>01</strong>
+              <h3>先看问题线索</h3>
+              <p>根据邮件标题、截图、系统版本和操作路径，先判断问题大概属于哪一类。</p>
+            </article>
+            <article>
+              <strong>02</strong>
+              <h3>必要时补充信息</h3>
+              <p>如果信息还不够，会回信确认设备环境、具体步骤或异常发生的时间点。</p>
+            </article>
+            <article>
+              <strong>03</strong>
+              <h3>给出结论或安排修复</h3>
+              <p>能解释清楚的会直接说明；确认为缺陷的问题，会进入后续版本处理。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-wrap" id="faq">
+        <div>
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title">常见问题</h2>
+          <p class="section-lead">
+            这里放的是用户最常问的几类情况。找不到答案时，直接邮件联系就好。
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <b>01</b>
+              <span>数据看起来丢失了怎么办？</span>
+              <em>展开</em>
+            </summary>
+            <div class="faq-body">
+              <p>
+                先不要连续尝试大量修改，尽快发邮件说明最后一次看到正常数据的大概时间、
+                异常前做过什么操作，以及现在看到的现象。截图和录屏会很有帮助。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <b>02</b>
+              <span>我可以提功能建议吗？</span>
+              <em>展开</em>
+            </summary>
+            <div class="faq-body">
+              <p>
+                可以。最好把你的使用场景、当前流程、卡点和理想方案一起写出来，
+                这样建议更容易被理解，也更容易转化成后续改进。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <b>03</b>
+              <span>这个页面可以填到 App Store Connect 吗？</span>
+              <em>展开</em>
+            </summary>
+            <div class="faq-body">
+              <p>
+                可以。部署到 GitHub Pages 后，把首页网址填到 App Store Connect 的
+                Support URL 字段即可。隐私政策链接可以使用同目录下的 privacy.html。
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="section">
+        <div>
+          <strong>小容薪记 / Salary Log</strong>
+          <p>
+            Last updated: 2026-06-03 · Support:
+            <a href="mailto:2241444074@qq.com">2241444074@qq.com</a>
+          </p>
+        </div>
+        <a class="button button-dark" href="privacy.html">隐私政策</a>
+      </div>
+    </footer>
   </body>
 </html>
